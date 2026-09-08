@@ -1159,16 +1159,6 @@
     "description": "Retry button label on error screens"
   },
 
-  "batteryDialogTitle": "تفعيل الاشعارات في الخلفية",
-  "@batteryDialogTitle": {
-    "description": "Title for battery optimization dialog"
-  },
-
-  "batteryDialogContent": "قد تؤخر إعدادات توفير البطارية التنبيهات.\n\nلضمان وصولها في الوقت المناسب، يُفضل استثناء التطبيق من قيود البطارية.",
-  "@batteryDialogContent": {
-    "description": "Content for battery optimization dialog"
-  },
-
   "batteryDialogNotNow": "ليس الآن",
   "@batteryDialogNotNow": {
     "description": "Not now button in battery dialog"

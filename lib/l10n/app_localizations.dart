@@ -1292,18 +1292,6 @@ abstract class AppLocalizations {
   /// **'العودة إلى الرئيسية'**
   String get errorRetryLabel;
 
-  /// Title for battery optimization dialog
-  ///
-  /// In ar, this message translates to:
-  /// **'تفعيل الاشعارات في الخلفية'**
-  String get batteryDialogTitle;
-
-  /// Content for battery optimization dialog
-  ///
-  /// In ar, this message translates to:
-  /// **'قد تؤخر إعدادات توفير البطارية التنبيهات.\n\nلضمان وصولها في الوقت المناسب، يُفضل استثناء التطبيق من قيود البطارية.'**
-  String get batteryDialogContent;
-
   /// Not now button in battery dialog
   ///
   /// In ar, this message translates to:

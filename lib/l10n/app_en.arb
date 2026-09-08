@@ -1159,16 +1159,6 @@
     "description": "Retry button label on error screens"
   },
 
-  "batteryDialogTitle": "Enable background notifications",
-  "@batteryDialogTitle": {
-    "description": "Title for battery optimization dialog"
-  },
-
-  "batteryDialogContent": "Battery optimization settings may delay notifications.\n\nTo receive them on time, please exclude the app from battery restrictions.",
-  "@batteryDialogContent": {
-    "description": "Content for battery optimization dialog"
-  },
-
   "batteryDialogNotNow": "Not now",
   "@batteryDialogNotNow": {
     "description": "Not now button in battery dialog"

@@ -698,13 +698,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorRetryLabel => 'Back to Home';
 
   @override
-  String get batteryDialogTitle => 'Enable background notifications';
-
-  @override
-  String get batteryDialogContent =>
-      'Battery optimization settings may delay notifications.\n\nTo receive them on time, please exclude the app from battery restrictions.';
-
-  @override
   String get batteryDialogNotNow => 'Not now';
 
   @override

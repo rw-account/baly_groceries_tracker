@@ -697,13 +697,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorRetryLabel => 'العودة إلى الرئيسية';
 
   @override
-  String get batteryDialogTitle => 'تفعيل الاشعارات في الخلفية';
-
-  @override
-  String get batteryDialogContent =>
-      'قد تؤخر إعدادات توفير البطارية التنبيهات.\n\nلضمان وصولها في الوقت المناسب، يُفضل استثناء التطبيق من قيود البطارية.';
-
-  @override
   String get batteryDialogNotNow => 'ليس الآن';
 
   @override

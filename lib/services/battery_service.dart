@@ -1,5 +1,6 @@
 // lib/services/battery_service.dart
 
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -119,11 +120,18 @@ class BatteryService {
 /// Checks conditions and displays the battery optimization dialog if needed.
 Future<void> checkAndShowBatteryDialog(BuildContext context) async {
   // 1. Check notification permission status
-  final PermissionStatus notificationStatus = await Permission.notification.status;
-  final NotificationPermissionState permissionState =
-      NotificationService.resolvePermissionState(notificationStatus);
+  bool isNotificationGranted = true;
 
-  if (permissionState != NotificationPermissionState.granted || !context.mounted) {
+  final androidInfo = await DeviceInfoPlugin().androidInfo;
+  // On Android 13+ (API 33+), check runtime permission
+  if (androidInfo.version.sdkInt >= 33) {
+    final PermissionStatus notificationStatus = await Permission.notification.status;
+    final NotificationPermissionState permissionState =
+        NotificationService.resolvePermissionState(notificationStatus);
+    isNotificationGranted = (permissionState == NotificationPermissionState.granted);
+  }
+
+  if (!isNotificationGranted || !context.mounted) {
     return;
   }
 
@@ -153,8 +161,8 @@ Future<bool?> _showBatteryDialog(BuildContext context) {
   return showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog.adaptive(
-      title: Text(ctx.loc.batteryDialogTitle),
-      content: Text(ctx.loc.batteryDialogContent),
+      title: Text(ctx.loc.batteryOptimizationWarningTitle),
+      content: Text(ctx.loc.batteryOptimizationWarningContent),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx, false),
