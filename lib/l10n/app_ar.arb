@@ -1164,9 +1164,9 @@
     "description": "Not now button in battery dialog"
   },
 
-  "batteryDialogOpenSettings": "فتح الإعدادات",
-  "@batteryDialogOpenSettings": {
-    "description": "Open settings button in battery dialog"
+  "batteryDialogRemoveRestrictions": "إلغاء قيود البطارية",
+  "@batteryDialogRemoveRestrictions": {
+    "description": "Button text to remove battery restrictions in the battery dialog"
   },
 
   "batterySnackBarError": "تعذر فتح الإعدادات تلقائيًا. لضمان ظهور الاشعارات التذكيرية يرجى الذهاب إلى الإعدادات > التطبيقات > تطبيقنا > البطارية > السماح بالتشغيل في الخلفية",
@@ -1943,9 +1943,9 @@
     "description": "Warning content when battery optimization is not disabled"
   },
 
-  "batteryOptimizationOpenSettings": "فتح إعدادات البطارية",
-  "@batteryOptimizationOpenSettings": {
-    "description": "Button text to open battery settings"
+  "removeBatteryRestrictions": "إلغاء قيود البطارية",
+  "@removeBatteryRestrictions": {
+    "description": "Button text to remove battery restrictions"
   },
 
   "notificationTimeUpdated": "تم تحديث وقت الإشعار بنجاح",

@@ -1298,11 +1298,11 @@ abstract class AppLocalizations {
   /// **'ليس الآن'**
   String get batteryDialogNotNow;
 
-  /// Open settings button in battery dialog
+  /// Button text to remove battery restrictions in the battery dialog
   ///
   /// In ar, this message translates to:
-  /// **'فتح الإعدادات'**
-  String get batteryDialogOpenSettings;
+  /// **'إلغاء قيود البطارية'**
+  String get batteryDialogRemoveRestrictions;
 
   /// Error snackbar when battery settings can't be opened
   ///
@@ -2144,11 +2144,11 @@ abstract class AppLocalizations {
   /// **'لم يتم إدراج هذا التطبيق ضمن قائمة التطبيقات المستثناة من تحسين البطارية؛ مما قد يؤدي إلى تأخير وصول التنبيهات أو حظرها. بخطوة بسيطة، يمكنك السماح للتطبيق بتقديم التنبيهات إليك دائماً وبدون قيود.'**
   String get batteryOptimizationWarningContent;
 
-  /// Button text to open battery settings
+  /// Button text to remove battery restrictions
   ///
   /// In ar, this message translates to:
-  /// **'فتح إعدادات البطارية'**
-  String get batteryOptimizationOpenSettings;
+  /// **'إلغاء قيود البطارية'**
+  String get removeBatteryRestrictions;
 
   /// Success message when notification time is updated
   ///

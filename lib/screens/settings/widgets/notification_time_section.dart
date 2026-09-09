@@ -99,7 +99,7 @@ class _NotificationTimeSectionState extends State<NotificationTimeSection>
   }
 
   Future<void> _handleOpenBatterySettings() async {
-    final success = await BatteryService.openBatterySettings();
+    final success = await BatteryService.removeBatteryRestrictions();
     if (!mounted) return;
     if (success) return;
     showErrorSnackBar(context, context.loc.batterySnackBarError);
@@ -177,7 +177,7 @@ class _NotificationTimeSectionState extends State<NotificationTimeSection>
                 child: FilledButton.icon(
                   onPressed: _handleOpenBatterySettings,
                   icon: const Icon(Icons.settings_outlined, size: 20),
-                  label: Text(context.loc.batteryOptimizationOpenSettings),
+                  label: Text(context.loc.removeBatteryRestrictions),
                   style: FilledButton.styleFrom(
                     backgroundColor: colorScheme.error,
                     foregroundColor: colorScheme.onError,

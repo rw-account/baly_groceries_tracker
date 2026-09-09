@@ -700,7 +700,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get batteryDialogNotNow => 'ليس الآن';
 
   @override
-  String get batteryDialogOpenSettings => 'فتح الإعدادات';
+  String get batteryDialogRemoveRestrictions => 'إلغاء قيود البطارية';
 
   @override
   String get batterySnackBarError =>
@@ -1184,7 +1184,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'لم يتم إدراج هذا التطبيق ضمن قائمة التطبيقات المستثناة من تحسين البطارية؛ مما قد يؤدي إلى تأخير وصول التنبيهات أو حظرها. بخطوة بسيطة، يمكنك السماح للتطبيق بتقديم التنبيهات إليك دائماً وبدون قيود.';
 
   @override
-  String get batteryOptimizationOpenSettings => 'فتح إعدادات البطارية';
+  String get removeBatteryRestrictions => 'إلغاء قيود البطارية';
 
   @override
   String get notificationTimeUpdated => 'تم تحديث وقت الإشعار بنجاح';

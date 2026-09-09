@@ -1164,9 +1164,9 @@
     "description": "Not now button in battery dialog"
   },
 
-  "batteryDialogOpenSettings": "Open Settings",
-  "@batteryDialogOpenSettings": {
-    "description": "Open settings button in battery dialog"
+  "batteryDialogRemoveRestrictions": "Remove Battery Restrictions",
+  "@batteryDialogRemoveRestrictions": {
+    "description": "Button text to remove battery restrictions in the battery dialog"
   },
 
   "batterySnackBarError": "Could not open settings automatically. To ensure reminder notifications appear, go to Settings > Apps > Baly Groceries Tracker > Battery > Allow background activity",
@@ -1943,9 +1943,9 @@
     "description": "Warning content when battery optimization is not disabled"
   },
 
-  "batteryOptimizationOpenSettings": "Open Battery Settings",
-  "@batteryOptimizationOpenSettings": {
-    "description": "Button text to open battery settings"
+  "removeBatteryRestrictions": "Remove Battery Restrictions",
+  "@removeBatteryRestrictions": {
+    "description": "Button text to remove battery restrictions"
   },
 
   "notificationTimeUpdated": "Notification time updated successfully",

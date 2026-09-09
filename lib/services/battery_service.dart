@@ -92,22 +92,27 @@ class BatteryService {
     await prefs.setInt(_lastPromptKey, DateTime.now().millisecondsSinceEpoch);
   }
 
-  /// Attempts to open the battery optimization settings.
+  /// Attempts to remove battery restrictions.
   /// Returns true if successful, false otherwise.
-  static Future<bool> openBatterySettings() async {
+  static Future<bool> removeBatteryRestrictions() async {
     try {
-      await AppSettings.openAppSettings(
-          type: AppSettingsType.batteryOptimization);
+      await Permission.ignoreBatteryOptimizations.request();
       return true;
     } catch (e) {
-      debugPrint('Failed to open specific battery settings: $e');
       try {
-        // Fallback: Open general app settings
-        await AppSettings.openAppSettings();
+        await AppSettings.openAppSettings(
+          type: AppSettingsType.batteryOptimization,
+        );
         return true;
       } catch (e) {
-        debugPrint('Failed to open general app settings: $e');
-        return false;
+        debugPrint('Failed to open specific battery settings: $e');
+        try {
+          await AppSettings.openAppSettings();
+          return true;
+        } catch (e) {
+          debugPrint('Failed to open general app settings: $e');
+          return false;
+        }
       }
     }
   }
@@ -147,10 +152,10 @@ Future<void> checkAndShowBatteryDialog(BuildContext context) async {
 
   if (shouldProceed != true || !context.mounted) return;
 
-  // 5. Attempt to open settings
-  final bool success = await BatteryService.openBatterySettings();
+  // 5. Attempt to remove battery restrictions
+  final bool success = await BatteryService.removeBatteryRestrictions();
 
-  // 6. Show error fallback if opening settings failed
+  // 6. Show error fallback if removing restrictions failed
   if (!success && context.mounted) {
     showErrorSnackBar(context, context.loc.batterySnackBarError);
   }
@@ -174,7 +179,7 @@ Future<bool?> _showBatteryDialog(BuildContext context) {
             minimumSize: const Size(80, 40),
             padding: const EdgeInsets.symmetric(horizontal: 16),
           ),
-          child: Text(ctx.loc.batteryDialogOpenSettings),
+          child: Text(ctx.loc.batteryDialogRemoveRestrictions),
         ),
       ],
     ),

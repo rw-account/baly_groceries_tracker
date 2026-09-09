@@ -701,7 +701,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get batteryDialogNotNow => 'Not now';
 
   @override
-  String get batteryDialogOpenSettings => 'Open Settings';
+  String get batteryDialogRemoveRestrictions => 'Remove Battery Restrictions';
 
   @override
   String get batterySnackBarError =>
@@ -1186,7 +1186,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'This app is not on the battery optimization exemption list, which may delay or block your alerts. With a simple step, you can allow the app to always deliver alerts to you without restrictions.';
 
   @override
-  String get batteryOptimizationOpenSettings => 'Open Battery Settings';
+  String get removeBatteryRestrictions => 'Remove Battery Restrictions';
 
   @override
   String get notificationTimeUpdated =>
