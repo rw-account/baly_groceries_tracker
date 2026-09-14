@@ -881,7 +881,7 @@
     }
   },
 
-  "expiryNoticeText": "ملاحظة: تُعرض فقط المواد ذات الحالة (انتباه) أو (عاجل). المواد الآمنة لا تظهر هنا.",
+  "expiryNoticeText": "ملاحظة: تُعرض فقط المواد ذات الحالة (انتبه) أو (عاجل). المواد الآمنة لا تظهر هنا.",
   "@expiryNoticeText": {
     "description": "Notice text explaining which items are displayed"
   },

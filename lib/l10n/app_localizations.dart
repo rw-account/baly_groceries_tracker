@@ -1013,7 +1013,7 @@ abstract class AppLocalizations {
   /// Notice text explaining which items are displayed
   ///
   /// In ar, this message translates to:
-  /// **'ملاحظة: تُعرض فقط المواد ذات الحالة (انتباه) أو (عاجل). المواد الآمنة لا تظهر هنا.'**
+  /// **'ملاحظة: تُعرض فقط المواد ذات الحالة (انتبه) أو (عاجل). المواد الآمنة لا تظهر هنا.'**
   String get expiryNoticeText;
 
   /// Chip label showing item is already in shopping list

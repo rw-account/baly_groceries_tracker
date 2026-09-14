@@ -517,7 +517,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expiryNoticeText =>
-      'ملاحظة: تُعرض فقط المواد ذات الحالة (انتباه) أو (عاجل). المواد الآمنة لا تظهر هنا.';
+      'ملاحظة: تُعرض فقط المواد ذات الحالة (انتبه) أو (عاجل). المواد الآمنة لا تظهر هنا.';
 
   @override
   String get inShoppingListChipLabel => 'في القائمة';
