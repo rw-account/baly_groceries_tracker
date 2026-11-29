@@ -369,6 +369,9 @@ class _LogItemCard extends StatelessWidget {
       if (newItem != null) {
         diffs.add(loc.diffItemCreated);
         diffs.add('${loc.itemNameFieldLabel}: ${newItem.name}');
+        diffs.add('${loc.locationLabel}: ${newItem.location.isEmpty ? loc.unassignedLocation : newItem.location}');
+        if (newItem.quantity != null) diffs.add('${loc.quantityAtStockDate}: ${newItem.quantity}');
+        if (newItem.dailyUsage != null) diffs.add('${loc.dailyUsageLabel}: ${newItem.dailyUsage}');
         if (newItem.quantityDescription.isNotEmpty) {
           diffs.add(
               '${loc.quantityDescriptionLabel}: ${newItem.quantityDescription}');
@@ -384,6 +387,15 @@ class _LogItemCard extends StatelessWidget {
       return diffs;
     }
 
+    if (oldItem.location != newItem.location) {
+      diffs.add('${loc.locationLabel}: ${oldItem.location.isEmpty ? loc.unassignedLocation : oldItem.location} → ${newItem.location.isEmpty ? loc.unassignedLocation : newItem.location}');
+    }
+    if (oldItem.quantity != newItem.quantity) {
+      diffs.add('${loc.quantityAtStockDate}: ${oldItem.quantity ?? '-'} → ${newItem.quantity ?? '-'}');
+    }
+    if (oldItem.dailyUsage != newItem.dailyUsage) {
+      diffs.add('${loc.dailyUsageLabel}: ${oldItem.dailyUsage ?? '-'} → ${newItem.dailyUsage ?? '-'}');
+    }
     // Property comparisons
     if (oldItem.name != newItem.name) {
       diffs.add(loc.diffNameChanged(oldItem.name, newItem.name));

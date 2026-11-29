@@ -1208,4 +1208,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dontAskAgain => 'Don\'t ask again';
+  @override
+  String get locationLabel => "Location";
+
+  @override
+  String get locationHint => "e.g. Pantry, Fridge, Bathroom";
+
+  @override
+  String get unassignedLocation => "Unassigned location";
+
+  @override
+  String get quantityAtStockDate => "Quantity at stock date";
+
+  @override
+  String get dailyUsageLabel => "Daily usage (same units/day)";
+
+  @override
+  String get quantityRequired => "Enter a non-negative quantity";
+
+  @override
+  String get positiveUsageRequired => "Enter a positive daily usage or leave it blank";
+
+  @override
+  String get forecastTooLong => "Forecast is too large; check quantity and daily usage";
+
+  @override
+  String get manualForecastHint => "If daily usage is unknown, enter estimated days manually.";
+
+  @override
+  String get computedForecastLabel => "Calculated depletion days";
+
+  @override
+  String get unknownUsageLabel => "Daily usage unknown";
+
+  @override
+  String get estimatedQuantityLabel => "Estimated quantity now";
+
+  @override
+  String get newStockQuantityLabel => "Total quantity after refill";
+
+  @override
+  String get currentStockQuantityLabel => "Measured quantity now";
+
+  @override
+  String get preRefillQuantityLabel => "Measured quantity before refill (optional)";
+
+  @override
+  String get refillInferenceHint => "Enter measured stock before and after refilling in the same units. If you did not measure the remaining stock, leave it blank.";
+
+  @override
+  String get inferredUsageLabel => "Usage inferred from this interval";
+
+  @override
+  String get noInferenceLabel => "No valid usage estimate from this interval; keeping the entered rate, if any.";
+
+  @override
+  String get refillTotalTooSmall => "Total after refill must exceed the quantity before refill";
+
+  @override
+  String get expectedDepletionLabel => "Expected depletion";
+
+  @override
+  String get stockDateExplanation => "Quantity and forecast refer to the selected stock date. Use the same unit for quantity and daily usage.";
+
+  @override
+  String get locationRequired => "Enter a location";
+
 }

@@ -1976,5 +1976,27 @@
   "dontAskAgain": "عدم السؤال مجدداً",
   "@dontAskAgain": {
     "description": "Button label to prevent showing banner again"
-  }
+  },
+  "locationLabel": "الموقع",
+  "locationHint": "مثلاً: المخزن، الثلاجة، الحمام",
+  "unassignedLocation": "موقع غير محدد",
+  "quantityAtStockDate": "الكمية في تاريخ المخزون",
+  "dailyUsageLabel": "الاستهلاك اليومي (نفس الوحدة/يوم)",
+  "quantityRequired": "أدخل كمية غير سالبة",
+  "positiveUsageRequired": "أدخل استهلاكاً يومياً موجباً أو اترك الحقل فارغاً",
+  "forecastTooLong": "التوقع كبير جداً؛ تحقق من الكمية والاستهلاك اليومي",
+  "manualForecastHint": "إذا كان الاستهلاك اليومي غير معروف، أدخل عدد الأيام المتوقع يدوياً.",
+  "computedForecastLabel": "الأيام المحسوبة حتى النفاد",
+  "unknownUsageLabel": "الاستهلاك اليومي غير معروف",
+  "estimatedQuantityLabel": "الكمية المقدرة الآن",
+  "newStockQuantityLabel": "إجمالي الكمية بعد إعادة التعبئة",
+  "currentStockQuantityLabel": "الكمية المقاسة الآن",
+  "preRefillQuantityLabel": "الكمية المقاسة قبل إعادة التعبئة (اختياري)",
+  "refillInferenceHint": "أدخل المخزون المقاس قبل إعادة التعبئة وبعدها بنفس الوحدة. إذا لم تقس الكمية المتبقية فاتركها فارغة.",
+  "inferredUsageLabel": "الاستهلاك المستنتج من هذه الفترة",
+  "noInferenceLabel": "لا يوجد تقدير صالح للاستهلاك من هذه الفترة؛ سيتم الاحتفاظ بالمعدل المدخل إن وجد.",
+  "refillTotalTooSmall": "يجب أن يزيد الإجمالي بعد إعادة التعبئة على الكمية قبلها",
+  "expectedDepletionLabel": "النفاد المتوقع",
+  "stockDateExplanation": "تشير الكمية والتوقع إلى تاريخ المخزون المحدد. استخدم نفس الوحدة للكمية والاستهلاك اليومي.",
+  "locationRequired": "أدخل موقعاً"
 }

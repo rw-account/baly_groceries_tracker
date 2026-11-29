@@ -1976,5 +1976,27 @@
   "dontAskAgain": "Don't ask again",
   "@dontAskAgain": {
     "description": "Button label to prevent showing banner again"
-  }
+  },
+  "locationLabel": "Location",
+  "locationHint": "e.g. Pantry, Fridge, Bathroom",
+  "unassignedLocation": "Unassigned location",
+  "quantityAtStockDate": "Quantity at stock date",
+  "dailyUsageLabel": "Daily usage (same units/day)",
+  "quantityRequired": "Enter a non-negative quantity",
+  "positiveUsageRequired": "Enter a positive daily usage or leave it blank",
+  "forecastTooLong": "Forecast is too large; check quantity and daily usage",
+  "manualForecastHint": "If daily usage is unknown, enter estimated days manually.",
+  "computedForecastLabel": "Calculated depletion days",
+  "unknownUsageLabel": "Daily usage unknown",
+  "estimatedQuantityLabel": "Estimated quantity now",
+  "newStockQuantityLabel": "Total quantity after refill",
+  "currentStockQuantityLabel": "Measured quantity now",
+  "preRefillQuantityLabel": "Measured quantity before refill (optional)",
+  "refillInferenceHint": "Enter measured stock before and after refilling in the same units. If you did not measure the remaining stock, leave it blank.",
+  "inferredUsageLabel": "Usage inferred from this interval",
+  "noInferenceLabel": "No valid usage estimate from this interval; keeping the entered rate, if any.",
+  "refillTotalTooSmall": "Total after refill must exceed the quantity before refill",
+  "expectedDepletionLabel": "Expected depletion",
+  "stockDateExplanation": "Quantity and forecast refer to the selected stock date. Use the same unit for quantity and daily usage.",
+  "locationRequired": "Enter a location"
 }

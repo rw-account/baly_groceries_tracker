@@ -5,7 +5,7 @@ import 'package:baly_groceries_tracker/core/theme/app_theme.dart';
 import 'package:intl/intl.dart';
 import '../../models/item_model.dart';
 import '../utils/relative_date_utils.dart';
-import '../../../core/utils/context_extensions.dart';
+import '../utils/context_extensions.dart';
 
 class ItemCard extends StatelessWidget {
   static final DateFormat _dateFormat = DateFormat('yyyy-MM-dd');
@@ -52,6 +52,8 @@ class ItemCard extends StatelessWidget {
 
     final dateToShow = item.lastRefreshedAt ?? item.createdAt;
     final relativeText = formatRelativeDate(dateToShow);
+    final number = NumberFormat('0.######', Localizations.localeOf(context).languageCode);
+    final estimated = item.estimatedQuantityAt(now);
 
     return Card(
       margin: const EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 8),
@@ -86,6 +88,18 @@ class ItemCard extends StatelessWidget {
                             fontWeight: FontWeight.w500,
                           ),
                         ),
+                        if (item.location.trim().isNotEmpty)
+                          Text(item.location, style: theme.textTheme.bodySmall),
+                        if (item.quantity != null) ...[
+                          Text('${context.loc.quantityAtStockDate}: ${number.format(item.quantity)}',
+                              style: theme.textTheme.bodySmall),
+                          Text(item.dailyUsage == null ? context.loc.unknownUsageLabel
+                              : '${context.loc.dailyUsageLabel}: ${number.format(item.dailyUsage)}',
+                              style: theme.textTheme.bodySmall),
+                          if (estimated != null)
+                            Text('${context.loc.estimatedQuantityLabel}: ${number.format(estimated)}',
+                                style: theme.textTheme.bodySmall),
+                        ],
                         if (item.quantityDescription.isNotEmpty) ...[
                           const SizedBox(height: 2),
                           Text(
@@ -122,7 +136,7 @@ class ItemCard extends StatelessWidget {
                   Icon(Icons.schedule_outlined, size: 18, color: statusColor),
                   const SizedBox(width: 8),
                   Text(
-                    context.loc.expectedExpiryLabel,
+                    context.loc.expectedDepletionLabel,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: cs.outline,
                       fontWeight: FontWeight.w500,

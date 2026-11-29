@@ -86,6 +86,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             }
             return ItemsList(
               items: searchResults,
+              groupByLocation: false,
               onItemTap: (item) {
                 context.push(RoutePaths.editItemPath(item.id), extra: item).then((_) {
                   if (_isSearching) _toggleSearch();
