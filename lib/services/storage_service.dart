@@ -12,7 +12,7 @@ import '../models/log_retention_option.dart';
 
 class StorageService {
   static const String _dbName = 'baly_groceries_tracker.db';
-  static const int _dbVersion = 2;
+  static const int _dbVersion = 3;
 
   // Tables
   static const String _tableName = 'items';
@@ -80,7 +80,10 @@ class StorageService {
         warningThresholdDays INTEGER NOT NULL DEFAULT 10,
         urgentThresholdDays INTEGER NOT NULL DEFAULT 3,
         lastRefreshedAt     TEXT,
-        notes               TEXT
+        notes               TEXT,
+        location            TEXT NOT NULL DEFAULT '',
+        quantity            REAL,
+        dailyUsage          REAL
       )
     ''');
 
@@ -132,6 +135,13 @@ class StorageService {
     if (oldVersion < 2) {
       final batch = db.batch();
       _createSettingsBackupTable(batch);
+      await batch.commit(noResult: true);
+    }
+    if (oldVersion < 3) {
+      final batch = db.batch();
+      batch.execute("ALTER TABLE $_tableName ADD COLUMN location TEXT NOT NULL DEFAULT ''");
+      batch.execute('ALTER TABLE $_tableName ADD COLUMN quantity REAL');
+      batch.execute('ALTER TABLE $_tableName ADD COLUMN dailyUsage REAL');
       await batch.commit(noResult: true);
     }
   }

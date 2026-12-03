@@ -1,5 +1,7 @@
 # Baly Groceries Tracker
 
+This branch documents the storage location and depletion preview. The scheduled-backup branch subsequently combined those features with nutrition and JSON backup/restore. For consolidated versions, see the [default branch](https://github.com/amanfucci/baly_groceries_tracker/tree/main) and the [fork releases](https://github.com/amanfucci/baly_groceries_tracker/releases).
+
 [![License](https://img.shields.io/badge/license-MIT-4CAF50.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)](android/)
 [![Flutter](https://img.shields.io/badge/flutter-3.x-02569B?logo=flutter&logoColor=white)](https://flutter.dev)

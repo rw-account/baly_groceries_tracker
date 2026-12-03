@@ -2185,6 +2185,72 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'عدم السؤال مجدداً'**
   String get dontAskAgain;
+  /// Location
+  String get locationLabel;
+
+  /// e.g. Pantry, Fridge, Bathroom
+  String get locationHint;
+
+  /// Unassigned location
+  String get unassignedLocation;
+
+  /// Quantity at stock date
+  String get quantityAtStockDate;
+
+  /// Daily usage (same units/day)
+  String get dailyUsageLabel;
+
+  /// Enter a non-negative quantity
+  String get quantityRequired;
+
+  /// Enter a positive daily usage or leave it blank
+  String get positiveUsageRequired;
+
+  /// Forecast is too large; check quantity and daily usage
+  String get forecastTooLong;
+
+  /// If daily usage is unknown, enter estimated days manually.
+  String get manualForecastHint;
+
+  /// Calculated depletion days
+  String get computedForecastLabel;
+
+  /// Daily usage unknown
+  String get unknownUsageLabel;
+
+  /// Estimated quantity now
+  String get estimatedQuantityLabel;
+
+  /// Total quantity after refill
+  String get newStockQuantityLabel;
+
+  /// Measured quantity now
+  String get currentStockQuantityLabel;
+
+  /// Measured quantity before refill (optional)
+  String get preRefillQuantityLabel;
+
+  /// Enter measured stock before and after refilling in the same units. If you did not measure the remaining stock, leave it blank.
+  String get refillInferenceHint;
+
+  /// Usage inferred from this interval
+  String get inferredUsageLabel;
+
+  /// No valid usage estimate from this interval; keeping the entered rate, if any.
+  String get noInferenceLabel;
+
+  /// Total after refill must exceed the quantity before refill
+  String get refillTotalTooSmall;
+
+  /// Expected depletion
+  String get expectedDepletionLabel;
+
+  /// Quantity and forecast refer to the selected stock date. Use the same unit for quantity and daily usage.
+  String get stockDateExplanation;
+
+  /// Enter a location
+  String get locationRequired;
+
 }
 
 class _AppLocalizationsDelegate

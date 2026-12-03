@@ -29,8 +29,11 @@ mixin SaveMixin on AddEditItemState {
       return;
     }
 
-    final days = int.tryParse(daysCtrl.text.trim());
-    if (days == null) {
+    final quantity = double.tryParse(quantityCtrl.text.trim());
+    final dailyUsage = double.tryParse(usageCtrl.text.trim());
+    final days = ItemModel.forecastDays(quantity, dailyUsage) ??
+        int.tryParse(daysCtrl.text.trim());
+    if (days == null || days.abs() > ItemModel.maxForecastDays) {
       showError(context.loc.invalidDaysError);
       return;
     }
@@ -97,6 +100,9 @@ mixin SaveMixin on AddEditItemState {
           name: name,
           quantityDescription: description,
           expectedDays: days,
+          location: locationCtrl.text.trim(),
+          quantity: double.tryParse(quantityCtrl.text.trim()),
+          dailyUsage: double.tryParse(usageCtrl.text.trim()),
           createdAt: widget.item!.createdAt,
           notificationsEnabled: notificationsEnabled,
           warningThresholdDays: warn,
@@ -110,6 +116,9 @@ mixin SaveMixin on AddEditItemState {
           name: name,
           quantityDescription: description,
           expectedDays: days,
+          location: locationCtrl.text.trim(),
+          quantity: double.tryParse(quantityCtrl.text.trim()),
+          dailyUsage: double.tryParse(usageCtrl.text.trim()),
           notes: notes.isEmpty ? null : notes,
           warningThresholdDays: warn,
           urgentThresholdDays: urgent,

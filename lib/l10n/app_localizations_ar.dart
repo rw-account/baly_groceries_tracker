@@ -1205,4 +1205,70 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dontAskAgain => 'عدم السؤال مجدداً';
+  @override
+  String get locationLabel => "الموقع";
+
+  @override
+  String get locationHint => "مثلاً: المخزن، الثلاجة، الحمام";
+
+  @override
+  String get unassignedLocation => "موقع غير محدد";
+
+  @override
+  String get quantityAtStockDate => "الكمية في تاريخ المخزون";
+
+  @override
+  String get dailyUsageLabel => "الاستهلاك اليومي (نفس الوحدة/يوم)";
+
+  @override
+  String get quantityRequired => "أدخل كمية غير سالبة";
+
+  @override
+  String get positiveUsageRequired => "أدخل استهلاكاً يومياً موجباً أو اترك الحقل فارغاً";
+
+  @override
+  String get forecastTooLong => "التوقع كبير جداً؛ تحقق من الكمية والاستهلاك اليومي";
+
+  @override
+  String get manualForecastHint => "إذا كان الاستهلاك اليومي غير معروف، أدخل عدد الأيام المتوقع يدوياً.";
+
+  @override
+  String get computedForecastLabel => "الأيام المحسوبة حتى النفاد";
+
+  @override
+  String get unknownUsageLabel => "الاستهلاك اليومي غير معروف";
+
+  @override
+  String get estimatedQuantityLabel => "الكمية المقدرة الآن";
+
+  @override
+  String get newStockQuantityLabel => "إجمالي الكمية بعد إعادة التعبئة";
+
+  @override
+  String get currentStockQuantityLabel => "الكمية المقاسة الآن";
+
+  @override
+  String get preRefillQuantityLabel => "الكمية المقاسة قبل إعادة التعبئة (اختياري)";
+
+  @override
+  String get refillInferenceHint => "أدخل المخزون المقاس قبل إعادة التعبئة وبعدها بنفس الوحدة. إذا لم تقس الكمية المتبقية فاتركها فارغة.";
+
+  @override
+  String get inferredUsageLabel => "الاستهلاك المستنتج من هذه الفترة";
+
+  @override
+  String get noInferenceLabel => "لا يوجد تقدير صالح للاستهلاك من هذه الفترة؛ سيتم الاحتفاظ بالمعدل المدخل إن وجد.";
+
+  @override
+  String get refillTotalTooSmall => "يجب أن يزيد الإجمالي بعد إعادة التعبئة على الكمية قبلها";
+
+  @override
+  String get expectedDepletionLabel => "النفاد المتوقع";
+
+  @override
+  String get stockDateExplanation => "تشير الكمية والتوقع إلى تاريخ المخزون المحدد. استخدم نفس الوحدة للكمية والاستهلاك اليومي.";
+
+  @override
+  String get locationRequired => "أدخل موقعاً";
+
 }

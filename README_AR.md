@@ -3,6 +3,8 @@
 # Baly Groceries Tracker
 <br>
 
+يوثّق هذا الفرع إصدار المعاينة لميزات مواقع التخزين وتوقعات النفاد. تتوفر الإصدارات الموحّدة في [الفرع الافتراضي](https://github.com/amanfucci/baly_groceries_tracker/tree/main) وصفحة [إصدارات المشروع المتفرع](https://github.com/amanfucci/baly_groceries_tracker/releases).
+
 [![License](https://img.shields.io/badge/license-MIT-4CAF50.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)](android/)
 [![Flutter](https://img.shields.io/badge/flutter-3.x-02569B?logo=flutter&logoColor=white)](https://flutter.dev)

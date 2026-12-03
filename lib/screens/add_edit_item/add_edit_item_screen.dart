@@ -12,6 +12,7 @@ import 'mixins/delete_mixin.dart';
 import 'mixins/date_picker_mixin.dart';
 import 'mixins/discard_mixin.dart';
 import 'widgets/widgets.dart';
+import 'widgets/numeric_stock_dialog.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/utils/context_extensions.dart';
 import '../../models/item_change_log_model.dart';
@@ -34,12 +35,14 @@ class _AddEditItemScreenState extends AddEditItemState
   final _nameFocus = FocusNode();
   final _descFocus = FocusNode();
   final _daysFocus = FocusNode();
+  final _locationFocus = FocusNode();
 
   @override
   void dispose() {
     _nameFocus.dispose();
     _descFocus.dispose();
     _daysFocus.dispose();
+    _locationFocus.dispose();
     super.dispose();
   }
 
@@ -96,7 +99,32 @@ class _AddEditItemScreenState extends AddEditItemState
     if (canLeave) context.pop();
   }
 
+  Future<void> _handleNumericStockChange({required bool refill}) async {
+    final item = widget.item!;
+    final result = await showDialog<NumericStockResult>(
+      context: context,
+      builder: (context) => NumericStockDialog(
+        item: item,
+        refill: refill,
+        enteredUsage: double.tryParse(usageCtrl.text.trim()),
+      ),
+    );
+    if (result == null || !mounted) return;
+    setState(() {
+      quantityCtrl.text = result.quantity.toString();
+      usageCtrl.text = result.dailyUsage?.toString() ?? '';
+      daysCtrl.text = result.days.toString();
+    });
+    await resetLastRefreshedToToday(skipConfirmation: true);
+    if (!mounted) return;
+    await save(actionType: refill ? ItemActionType.restock : ItemActionType.stockCorrection);
+  }
+
   Future<void> _handleStockCorrection() async {
+    if (widget.item?.quantity != null || quantityCtrl.text.trim().isNotEmpty) {
+      await _handleNumericStockChange(refill: false);
+      return;
+    }
     final result = await showStockStatusDialog(context, itemName: nameCtrl.text);
     
     // If the user cancels.
@@ -120,6 +148,10 @@ class _AddEditItemScreenState extends AddEditItemState
   }
 
   Future<void> _handleRestock() async {
+    if (widget.item?.quantity != null || quantityCtrl.text.trim().isNotEmpty) {
+      await _handleNumericStockChange(refill: true);
+      return;
+    }
     final remainingDaysFromNow = _remainingDaysFromNow();
 
     final result = await showRestockDialog(
@@ -378,6 +410,9 @@ class _AddEditItemScreenState extends AddEditItemState
         : null;
 
     final info = _getCurrentDaysInfoMessage();
+    final quantity = double.tryParse(quantityCtrl.text.trim());
+    final usage = double.tryParse(usageCtrl.text.trim());
+    final forecast = ItemModel.forecastDays(quantity, usage);
 
     return [
       SectionTitle(
@@ -409,9 +444,64 @@ class _AddEditItemScreenState extends AddEditItemState
         icon: const Icon(Icons.notes_outlined),
         focusNode: _descFocus,
         textInputAction: TextInputAction.next,
-        onSubmitted: (_) => _daysFocus.requestFocus(),
+        onSubmitted: (_) => _locationFocus.requestFocus(),
       ),
       const SizedBox(height: 16),
+      AppTextField(
+        controller: locationCtrl,
+        label: context.loc.locationLabel,
+        hint: context.loc.locationHint,
+        icon: const Icon(Icons.location_on_outlined),
+        maxLength: 80,
+        focusNode: _locationFocus,
+        validator: (v) => !isEditing && (v == null || v.trim().isEmpty)
+            ? context.loc.locationRequired : null,
+      ),
+      const SizedBox(height: 16),
+      AppTextField(
+        controller: quantityCtrl,
+        label: context.loc.quantityAtStockDate,
+        icon: const Icon(Icons.inventory_2_outlined),
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        onChanged: (_) => setState(() {}),
+        validator: (v) {
+          final raw = v?.trim() ?? '';
+          if (raw.isEmpty && isEditing && widget.item?.quantity == null &&
+              usageCtrl.text.trim().isEmpty) return null;
+          final value = double.tryParse(raw);
+          if (value == null || !value.isFinite || value < 0) {
+            return context.loc.quantityRequired;
+          }
+          return null;
+        },
+      ),
+      const SizedBox(height: 16),
+      AppTextField(
+        controller: usageCtrl,
+        label: context.loc.dailyUsageLabel,
+        icon: const Icon(Icons.speed_outlined),
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        onChanged: (_) => setState(() {}),
+        validator: (v) {
+          final raw = v?.trim() ?? '';
+          if (raw.isEmpty) return null;
+          final value = double.tryParse(raw);
+          if (value == null || !value.isFinite || value <= 0) {
+            return context.loc.positiveUsageRequired;
+          }
+          if (quantity != null && quantity.isFinite && quantity >= 0 &&
+              ItemModel.forecastDays(quantity, value) == null) {
+            return context.loc.forecastTooLong;
+          }
+          return null;
+        },
+      ),
+      const SizedBox(height: 6),
+      Text(context.loc.stockDateExplanation),
+      const SizedBox(height: 16),
+      if (forecast != null)
+        Text('${context.loc.computedForecastLabel}: $forecast ${context.loc.daysSuffix}')
+      else
       AppTextField(
         controller: daysCtrl,
         label: context.loc.expectedDaysLabel,
@@ -423,13 +513,13 @@ class _AddEditItemScreenState extends AddEditItemState
         textInputAction: TextInputAction.done,
         inputFormatters: [
           FilteringTextInputFormatter.allow(RegExp(r'^-?\d*')),
-          LengthLimitingTextInputFormatter(4),
+          LengthLimitingTextInputFormatter(7),
         ],
         onSubmitted: (_) => _daysFocus.unfocus(),
         validator: (v) {
           if (v == null || v.trim().isEmpty) return context.loc.enterDaysError;
           final n = int.tryParse(v.trim());
-          if (n == null) return context.loc.enterValidNumberError;
+          if (n == null || n.abs() > ItemModel.maxForecastDays) return context.loc.enterValidNumberError;
           return null;
         },
       ),
@@ -483,6 +573,7 @@ class _AddEditItemScreenState extends AddEditItemState
           ),
         ),
       ],
+      if (forecast == null) ...[
       const SizedBox(height: 6),
       Padding(
         padding: const EdgeInsetsDirectional.only(start: 12),
@@ -496,7 +587,7 @@ class _AddEditItemScreenState extends AddEditItemState
             const SizedBox(width: 6),
             Expanded(
               child: Text(
-                context.loc.expectedDaysNote,
+                context.loc.manualForecastHint,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                       fontWeight: FontWeight.w400,
@@ -506,6 +597,7 @@ class _AddEditItemScreenState extends AddEditItemState
           ],
         ),
       ),
+      ],
       const SizedBox(height: 16),
       RefreshDateField(
         dateController: dateCtrl,
