@@ -1,0 +1,92 @@
+
+name: Feature Request
+description: Share an idea to help make Baly better
+title: "[Feature]: "
+labels: ["enhancement"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing your idea with us!
+
+        We appreciate every suggestion that can help make Baly more useful and enjoyable to use.
+
+        To help us better understand your idea, please tell us a little about what you have in mind and how it could improve your experience with Baly.
+
+        Don't worry if you don't have all the details. Just share what you can!
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to improve?
+      description: |
+        Tell us about something you find inconvenient, difficult,
+        or missing while using Baly.
+      placeholder: |
+        For example:
+        I would like an easier way to...
+    validations:
+      required: true
+
+  - type: textarea
+    id: benefit
+    attributes:
+      label: How would this help you?
+      description: |
+        Tell us how this improvement could make managing your household
+        inventory easier or more convenient.
+      placeholder: |
+        This would help me...
+    validations:
+      required: true
+
+  - type: textarea
+    id: example
+    attributes:
+      label: Can you share an example?
+      description: |
+        If possible, describe a real situation where this feature
+        would be useful to you or other Baly users.
+      placeholder: |
+        For example:
+        When I...
+        I would like to be able to...
+    validations:
+      required: false
+
+  - type: textarea
+    id: current-workaround
+    attributes:
+      label: How do you currently handle this?
+      description: |
+        Is there another way you currently achieve the same result
+        using Baly or another method?
+      placeholder: |
+        Currently, I...
+    validations:
+      required: false
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Do you have an idea for how it could work?
+      description: |
+        Feel free to describe how you imagine this feature working.
+        A simple explanation is perfectly fine. You don't need any technical knowledge.
+      placeholder: |
+        It would be nice if Baly could...
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Anything else you'd like to share?
+      description: |
+        Feel free to include screenshots, mockups, or any additional
+        details that might help us understand your idea.
+      placeholder: |
+        Any other thoughts or examples...
+    validations:
+      required: false
