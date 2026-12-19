@@ -1,0 +1,107 @@
+
+name: Bug Report
+description: Report something that is broken or not working as expected in Baly
+title: "[Bug]: "
+labels: ["bug"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to report a bug in Baly!
+
+        Clear and detailed reports help us understand the problem and reproduce it.
+
+        Please describe what happened, what you expected to happen, and how we can reproduce the issue.
+
+        **Privacy notice:** Baly stores your data locally on your device. Please do not attach database files, backups, or screenshots containing personal or sensitive information.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What did you do?
+      description: |
+        Describe the steps that led to the problem, as precisely as possible.
+        Include the screen or feature you were using.
+      placeholder: |
+        1. Open Baly.
+        2. Go to the inventory screen.
+        3. Add or update an item.
+        4. See the unexpected behavior.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+      description: Describe what you expected Baly to do instead.
+      placeholder: I expected the app to...
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: |
+        Describe the actual behavior.
+        Include any error messages, screenshots, or screen recordings if available.
+      placeholder: Instead, the app...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: installation-source
+    attributes:
+      label: Where did you install Baly from?
+      description: Select the source you used to install the app.
+      options:
+        - F-Droid
+        - Uptodown
+        - GitHub Releases (APK)
+        - Built from source
+        - Other / Not sure
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Baly version
+      description: You can find the app version in the About section.
+      placeholder: e.g. 1.1.5
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version
+      description: Include your phone model and Android version.
+      placeholder: e.g. Samsung Galaxy A52, Android 13
+    validations:
+      required: true
+
+  - type: dropdown
+    id: app-language
+    attributes:
+      label: App language
+      description: Which language were you using when the issue occurred?
+      options:
+        - English
+        - Arabic
+        - Other / Not sure
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional context
+      description: |
+        Add anything else that might help us understand or reproduce the issue.
+        Screenshots and screen recordings are welcome, provided they do not expose private information.
+      placeholder: Additional details...
+    validations:
+      required: false
